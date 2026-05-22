@@ -9,8 +9,7 @@
         content="Pulse provides world-class race timing and event management services using advanced RFID technology and real-time results.">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏁</text></svg>" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
     <!-- Google Fonts -->
     <link
@@ -25,9 +24,9 @@
     <style>
         /* ── THEME SYSTEM ── */
         :root {
-            --bg-primary: #080C1A;
-            --bg-secondary: #0F1628;
-            --bg-card: #131B2E;
+            --bg-primary: #000000;
+            --bg-secondary: #121214;
+            --bg-card: #1c1c1f;
             --accent-orange: #FF6B00;
             --accent-coral: #FF3D5A;
             --accent-gold: #F5C842;
@@ -95,28 +94,29 @@
         h5,
         h6 {
             font-family: var(--font-display);
+            font-weight: 500;
             text-align: center;
         }
 
         h1.hero-title {
             font-size: clamp(3rem, 7vw, 6rem);
-            font-weight: 900;
+            font-weight: 500;
             line-height: 1.1;
         }
 
         h1.page-title {
             font-size: clamp(2.2rem, 5vw, 4rem);
-            font-weight: 700;
+            font-weight: 500;
         }
 
         h2.section-title {
             font-size: clamp(1.8rem, 4vw, 3rem);
-            font-weight: 700;
+            font-weight: 500;
         }
 
         h3.card-title {
             font-size: clamp(1rem, 2vw, 1.4rem);
-            font-weight: 600;
+            font-weight: 500;
         }
 
         .eyebrow {
@@ -145,7 +145,7 @@
 
         .timing-font {
             font-family: var(--font-mono);
-            font-weight: 700;
+            font-weight: 500;
         }
 
         /* ── LIGHT/DARK HELPERS ── */
@@ -232,7 +232,7 @@
             font-size: 1.4rem;
             color: var(--accent-orange);
             text-decoration: none;
-            font-weight: 700;
+            font-weight: 500;
             letter-spacing: -1px;
             display: flex;
             align-items: center;
@@ -511,7 +511,7 @@
             letter-spacing: 2px;
             text-transform: uppercase;
             text-decoration: none;
-            font-weight: 700;
+            font-weight: 500;
             cursor: pointer;
             transition: all 0.3s ease;
             border: none;
@@ -565,14 +565,24 @@
         }
 
         .card-img-top {
-            width: 100%;
+            margin-top: -2.5rem;
+            margin-left: -2.5rem;
+            margin-right: -2.5rem;
+            margin-bottom: 1.5rem;
+            width: calc(100% + 5rem);
             height: 200px;
             overflow: hidden;
             border-bottom: 1px solid var(--border);
             position: relative;
+            align-self: stretch;
+            border-top-left-radius: 19px;
+            border-top-right-radius: 19px;
         }
 
         .card-img-top img {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -580,7 +590,7 @@
         }
 
         .glass-card:hover .card-img-top img {
-            transform: scale(1.1);
+            transform: scale(1.08);
         }
 
         .card-image-container {
@@ -676,14 +686,14 @@
         .mobile-links .nav-link-item.active {
             color: var(--accent-orange) !important;
             transform: scale(1.1);
-            font-weight: 800;
+            font-weight: 500;
         }
 
         .team-card p {
             color: var(--accent-orange) !important;
             /* Force visibility over .text-muted */
             font-size: 0.8rem;
-            font-weight: 700;
+            font-weight: 500;
             text-transform: uppercase;
             letter-spacing: 1.5px;
             margin-bottom: 0;
@@ -969,7 +979,7 @@
             padding: 4px 12px;
             font-family: var(--font-display);
             font-size: 0.7rem;
-            font-weight: 700;
+            font-weight: 500;
             border-radius: 4px;
         }
 
@@ -1038,7 +1048,7 @@
             align-items: center;
             justify-content: center;
             margin: 0 auto;
-            font-weight: 700;
+            font-weight: 500;
             color: #080C1A;
         }
 
@@ -1057,7 +1067,7 @@
         .time-col {
             font-family: var(--font-mono);
             color: var(--accent-orange);
-            font-weight: 700;
+            font-weight: 500;
         }
 
         .pace-track {
@@ -1126,14 +1136,14 @@
         }
 
         .podium-name {
-            font-weight: 700;
+            font-weight: 500;
             color: var(--text-primary);
             margin-top: 0.5rem;
         }
 
         /* ── SPONSORS ── */
         .sponsor-tier {
-            margin-bottom: 4rem;
+            padding: 4rem 0;
         }
 
         .sponsor-grid {
@@ -1146,9 +1156,12 @@
         }
 
         .tier-platinum {
+            display: grid !important;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem !important;
             max-width: 1100px;
             margin: 0 auto;
+            padding: 2rem 0;
         }
 
         .tier-gold {
@@ -1179,28 +1192,129 @@
             }
         }
 
+        /* ── SILVER TIER DESIGN ── */
         .tier-silver {
+            display: grid !important;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem !important;
             max-width: 1000px;
             margin: 0 auto;
         }
 
+        .silver-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-left: 4px solid #a8b8d0;
+            border-radius: 16px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+        }
+
+        .silver-card i {
+            font-size: 1.5rem;
+            color: #a8b8d0;
+            background: rgba(168, 184, 208, 0.08);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .silver-card h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin: 0;
+            font-family: var(--font-display);
+        }
+
+        .silver-card:hover {
+            transform: translateY(-8px);
+            border-color: #a8b8d0;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3), 0 0 15px rgba(168, 184, 208, 0.1);
+        }
+
+        .silver-card:hover i {
+            background: #a8b8d0;
+            color: #080C1A;
+            transform: scale(1.1);
+        }
+
+        [data-theme="light"] .silver-card {
+            background: #FFFFFF;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+        }
+
+        /* ── BRONZE TIER DESIGN ── */
         .tier-bronze {
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            max-width: 1000px;
+            display: flex !important;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.25rem !important;
+            max-width: 900px;
             margin: 0 auto;
+        }
+
+        .bronze-chip {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .bronze-chip i {
+            color: #cd7f32;
+            font-size: 1rem;
+        }
+
+        .bronze-chip h3 {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin: 0;
+            font-family: var(--font-body);
+        }
+
+        .bronze-chip:hover {
+            transform: translateY(-4px);
+            border-color: #cd7f32;
+            background: rgba(205, 127, 50, 0.05);
+            box-shadow: 0 8px 20px rgba(205, 127, 50, 0.1);
+        }
+
+        .bronze-chip:hover h3 {
+            color: var(--text-primary);
+        }
+
+        [data-theme="light"] .bronze-chip {
+            background: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
         }
 
         .sponsor-card {
-            background: rgba(19, 27, 46, 0.4);
+            background: var(--bg-card);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 107, 0, 0.1);
-            border-radius: 0;
+            border: 1px solid var(--border);
+            border-radius: 20px;
             padding: 0;
-            width: 33.333%;
-            min-width: 300px;
-            flex: 1 0 33.333%;
+            padding-bottom: 2rem;
+            width: auto;
+            flex: 1 1 auto;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -1235,17 +1349,18 @@
         }
 
         .sponsor-logo {
-            height: 200px;
+            height: 180px;
             width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
             margin-bottom: 0;
             position: relative;
-            border-radius: 0;
+            border-top-left-radius: 19px;
+            border-top-right-radius: 19px;
             background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 0;
+            border-bottom: 1px solid var(--border);
+            padding: 2.5rem;
             overflow: hidden;
             transition: all 0.5s ease;
         }
@@ -1260,7 +1375,7 @@
             content: '\f2b5';
             /* fa-handshake */
             font-family: 'Font Awesome 6 Free';
-            font-weight: 900;
+            font-weight: 500;
             font-size: 3rem;
             color: var(--text-muted);
             opacity: 0.1;
@@ -1271,9 +1386,9 @@
         .sponsor-logo img {
             position: relative;
             z-index: 1;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
             filter: grayscale(1) brightness(1.2);
             transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
             opacity: 0.7;
@@ -1288,7 +1403,7 @@
         .tier-badge {
             display: inline-block;
             font-size: 0.75rem;
-            font-weight: 800;
+            font-weight: 500;
             text-transform: uppercase;
             letter-spacing: 2px;
             padding: 0.6rem 1.4rem;
@@ -1311,7 +1426,7 @@
 
         .sponsor-card .card-title {
             font-size: 1.6rem;
-            font-weight: 700;
+            font-weight: 500;
             margin-bottom: 1.2rem;
             color: var(--text-primary);
             font-family: var(--font-display);
@@ -1328,7 +1443,7 @@
             gap: 0.6rem;
             transition: all 0.3s ease;
             margin-top: auto;
-            font-weight: 600;
+            font-weight: 500;
             padding: 0.5rem 1rem;
             border-radius: 8px;
             background: rgba(255, 107, 0, 0.05);
@@ -1436,7 +1551,7 @@
 
         .gold-info h3 {
             font-size: 1.8rem;
-            font-weight: 800;
+            font-weight: 500;
             margin: 0;
             text-align: center;
             color: var(--text-primary);
@@ -1446,7 +1561,7 @@
 
         .gold-info .tier-label {
             font-size: 0.75rem;
-            font-weight: 800;
+            font-weight: 500;
             color: var(--accent-gold);
             text-transform: uppercase;
             letter-spacing: 3px;
@@ -1537,7 +1652,7 @@
         .technical-card h3 {
             font-family: var(--font-display);
             font-size: 1.2rem;
-            font-weight: 700;
+            font-weight: 500;
             margin: 0;
             color: var(--accent-orange);
             text-transform: uppercase;
@@ -1551,7 +1666,6 @@
         [data-theme="light"] .tier-badge {
             background: rgba(255, 107, 0, 0.15);
             color: #D35400;
-            /* Darker orange for contrast */
             border-color: rgba(255, 107, 0, 0.3);
         }
 
@@ -1567,13 +1681,46 @@
 
         [data-theme="light"] .gold-info .tier-label {
             color: #B7950B;
-            /* Darker gold for white background */
-            font-weight: 800;
+            font-weight: 500;
+            background: rgba(245, 200, 66, 0.15);
+            border-color: rgba(245, 200, 66, 0.35);
         }
 
         [data-theme="light"] .sponsor-card {
             background: #FFFFFF;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="light"] .gold-card {
+            background: linear-gradient(145deg, rgba(245, 200, 66, 0.1), #FFFFFF) !important;
+            border-color: rgba(245, 200, 66, 0.4) !important;
+            box-shadow: 0 10px 30px rgba(245, 200, 66, 0.1) !important;
+        }
+
+        [data-theme="light"] .gold-card::after {
+            background: conic-gradient(from 0deg, transparent, rgba(245, 200, 66, 0.25), transparent 30%) !important;
+        }
+
+        [data-theme="light"] .gold-card:hover {
+            border-color: #D4AF37 !important;
+            box-shadow: 0 20px 40px rgba(245, 200, 66, 0.2), 0 0 20px rgba(245, 200, 66, 0.15) !important;
+        }
+
+        [data-theme="light"] .gold-info h3 {
+            color: #1a1a1a !important;
+        }
+
+        [data-theme="light"] .gold-logo {
+            background: rgba(245, 200, 66, 0.12) !important;
+            border-color: rgba(245, 200, 66, 0.3) !important;
+        }
+
+        [data-theme="light"] .gold-logo img {
+            filter: grayscale(1) brightness(0.6) !important;
+        }
+
+        [data-theme="light"] .gold-card:hover .gold-logo img {
+            filter: grayscale(0) brightness(1) !important;
         }
 
         /* ── ACCORDION CUSTOM ── */
@@ -1656,7 +1803,7 @@
             border-radius: 4px;
             font-size: 0.75rem;
             font-family: var(--font-display);
-            font-weight: 700;
+            font-weight: 500;
             white-space: nowrap;
             border: 1px solid rgba(255, 107, 0, 0.3);
             backdrop-filter: blur(5px);
@@ -1704,14 +1851,14 @@
             font-size: 0.65rem;
             padding: 4px 10px;
             border-radius: 4px;
-            font-weight: 700;
+            font-weight: 500;
             text-transform: uppercase;
         }
 
         /* ── OFFICIAL SPONSOR tier-label light mode fix ── */
         [data-theme="light"] .tier-label {
             color: #FFFFFF !important;
-            font-weight: 800;
+            font-weight: 500;
         }
 
         /* ── PAST EVENTS dark mode text contrast fix ── */
@@ -1728,9 +1875,11 @@
             border-bottom: 1px solid var(--border);
             gap: 1rem;
         }
+
         .timing-feature-row:last-child {
             border-bottom: none;
         }
+
         .timing-feature-row .tf-label {
             color: var(--text-muted);
             font-size: 0.82rem;
@@ -1739,8 +1888,9 @@
             white-space: nowrap;
             flex-shrink: 0;
         }
+
         .timing-feature-row .tf-value {
-            font-weight: 700;
+            font-weight: 500;
             text-align: right;
             flex-shrink: 0;
         }
@@ -2109,14 +2259,21 @@
     <!-- ── MOBILE MENU ── -->
     <div class="mobile-menu-overlay" id="mobileMenu">
         <div class="mobile-links">
-            <a href="javascript:void(0)" onclick="showPage('home'); closeMobileMenu()" class="nav-link-item" data-page="home">HOME</a>
-            <a href="javascript:void(0)" onclick="showPage('home2'); closeMobileMenu()" class="nav-link-item" data-page="home2">HOME 2</a>
-            <a href="javascript:void(0)" onclick="showPage('about'); closeMobileMenu()" class="nav-link-item" data-page="about">ABOUT</a>
-            <a href="javascript:void(0)" onclick="showPage('services'); closeMobileMenu()" class="nav-link-item" data-page="services">SERVICES</a>
-            <a href="javascript:void(0)" onclick="showPage('events'); closeMobileMenu()" class="nav-link-item" data-page="events">EVENTS</a>
+            <a href="javascript:void(0)" onclick="showPage('home'); closeMobileMenu()" class="nav-link-item"
+                data-page="home">HOME</a>
+            <a href="javascript:void(0)" onclick="showPage('home2'); closeMobileMenu()" class="nav-link-item"
+                data-page="home2">HOME 2</a>
+            <a href="javascript:void(0)" onclick="showPage('about'); closeMobileMenu()" class="nav-link-item"
+                data-page="about">ABOUT</a>
+            <a href="javascript:void(0)" onclick="showPage('services'); closeMobileMenu()" class="nav-link-item"
+                data-page="services">SERVICES</a>
+            <a href="javascript:void(0)" onclick="showPage('events'); closeMobileMenu()" class="nav-link-item"
+                data-page="events">EVENTS</a>
 
-            <a href="javascript:void(0)" onclick="showPage('sponsors'); closeMobileMenu()" class="nav-link-item" data-page="sponsors">SPONSORS</a>
-            <a href="javascript:void(0)" onclick="showPage('contact'); closeMobileMenu()" class="nav-link-item" data-page="contact">CONTACT</a>
+            <a href="javascript:void(0)" onclick="showPage('sponsors'); closeMobileMenu()" class="nav-link-item"
+                data-page="sponsors">SPONSORS</a>
+            <a href="javascript:void(0)" onclick="showPage('contact'); closeMobileMenu()" class="nav-link-item"
+                data-page="contact">CONTACT</a>
 
         </div>
         <div class="mobile-controls">
@@ -2279,33 +2436,34 @@
                             </div>
                         </div>
                         <div class="img-card" data-aos="fade-up" data-aos-delay="50">
-                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwQFXXY020hx-tpznBi-BA9fZDIEVjfsWcqQ&s"
-                                alt="Volunteers">
+                            <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=600&q=85"
+                                alt="Volunteer Hub">
                             <div class="img-card-overlay">
                                 <h3>Volunteer Hub</h3>
                             </div>
                         </div>
                         <div class="img-card" data-aos="fade-up" data-aos-delay="100">
-                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmuMniaFUIS8LCYkAaRiQqwbSlXv0yDT2gQg&s"
-                                alt="Tracking">
+                            <img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=600&q=85"
+                                alt="Spectator Tracking">
                             <div class="img-card-overlay">
                                 <h3>Spectator Tracking</h3>
                             </div>
                         </div>
                         <div class="img-card" data-aos="fade-up" data-aos-delay="150">
-                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsI6fiWfoVd0DgSBOO77lqW7E_TzeBG6rIeQ&s"
-                                alt="Bibs">
+                            <img src="https://images.unsplash.com/photo-1486218119243-13883505764c?w=600&q=85"
+                                alt="Bib Design">
                             <div class="img-card-overlay">
                                 <h3>Bib Design</h3>
                             </div>
                         </div>
                         <div class="img-card" data-aos="fade-up" data-aos-delay="200">
-                            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&q=85"
-                                alt="Awards">
+                            <img src=" https://tse1.mm.bing.net/th/id/OIP.sT47YFRz1n0067JkbhIsYAHaE8?rs=1&pid=ImgDetMain&o=7&rm=3"
+                                alt="Digital Awards">
                             <div class="img-card-overlay">
                                 <h3>Digital Awards</h3>
                             </div>
                         </div>
+
                     </div>
                 </div>
             </section>
@@ -2314,18 +2472,22 @@
             <section style="background: var(--bg-primary);">
                 <div class="container-rp">
                     <div class="row align-items-center g-5">
-                        <div class="col-lg-6 order-1" data-aos="fade-right">
-                            <span class="eyebrow" style="text-align: left;">Our Philosophy</span>
-                            <h2 class="section-title" style="text-align: left;">Capturing Excellence</h2>
-                            <div class="divider" style="margin-left: 0;"></div>
-                            <p class="text-secondary" style="font-size: 1.1rem; line-height: 1.8;">At Pulse, we
+                        <div class="col-lg-6 order-1 text-center" data-aos="fade-right">
+                            <span class="eyebrow" style="text-align: center;">Our Philosophy</span>
+                            <h2 class="section-title" style="text-align: center;">Capturing Excellence</h2>
+                            <div class="divider" style="margin: 1rem auto;"></div>
+                            <p class="text-secondary" style="font-size: 1.1rem; line-height: 1.8; text-align: center;">
+                                At Pulse, we
                                 believe that every participant deserves a professional experience. Whether it's a small
                                 local club run or a major international marathon, our goal is to provide the same level
                                 of elite technology and support.</p>
-                            <p class="text-secondary mt-4" style="font-size: 1.1rem; line-height: 1.8;">We don't just
+                            <p class="text-secondary mt-4"
+                                style="font-size: 1.1rem; line-height: 1.8; text-align: center;">We don't just
                                 provide times; we provide memories. Our platform integrates live photography and instant
                                 certificates to celebrate every finisher's achievement.</p>
-                            <a onclick="showPage('about')" class="btn-rp btn-primary mt-4">Read Our Full Story</a>
+                            <div class="text-center mt-4">
+                                <a onclick="showPage('about')" class="btn-rp btn-primary">Read Our Full Story</a>
+                            </div>
                         </div>
                         <div class="col-lg-6 order-2" data-aos="fade-left">
                             <div class="img-wrap"
@@ -2482,19 +2644,21 @@
         <!-- ── PAGE: HOME2 ── -->
         <div id="page-home2" class="page">
             <!-- S1 HERO -->
-            <section class="hero"
-                style="background: radial-gradient(circle at center, var(--accent-coral) 0%, var(--bg-primary) 100%);">
-                <div class="hero-overlay" style="background: rgba(8, 12, 26, 0.4);"></div>
+            <section class="hero" data-aos="fade">
+                <div class="hero-bg">
+                    <img src="https://images.unsplash.com/photo-1530541930197-ff16ac917b0e?w=1600&q=90"
+                        alt="Elite timing track">
+                </div>
+                <div class="hero-overlay"
+                    style="background: linear-gradient(to bottom, rgba(8, 12, 26, 0.55), rgba(8, 12, 26, 0.85));"></div>
                 <div class="hero-content" data-aos="fade-up">
                     <span class="eyebrow" style="color: var(--accent-gold);">Elite Timing</span>
-                    <h1 class="hero-title" style="color: var(--text-primary);">Every Second<br>Counts.</h1>
-                    <p class="subtitle" style="color: var(--text-primary); opacity: 0.9;">High-performance timing for
-                        the world's most competitive races.</p>
+                    <h1 class="hero-title" style="color: #ffffff;">Every Second<br>Counts.</h1>
+                    <p class="subtitle" style="color: #e2e8f0; opacity: 0.95;">High-performance timing for the world's
+                        most competitive races.</p>
                     <div class="btn-group-center">
-                        <a onclick="showPage('contact')" class="btn-rp btn-primary"
-                            style="background: var(--accent-gold); color: #080C1A;">Partner With Us</a>
-                        <a onclick="showPage('events')" class="btn-rp btn-outline"
-                            style="border-color: white; color: white;">Explore Events</a>
+                        <a onclick="showPage('contact')" class="btn-rp btn-primary">Partner With Us</a>
+                        <a onclick="showPage('events')" class="btn-rp btn-outline">Explore Events</a>
                     </div>
                 </div>
             </section>
@@ -2695,7 +2859,7 @@
                                 </div>
                                 <div class="card-body-rp">
                                     <div class="card-icon"
-                                        style="background: var(--accent-orange); color: #080C1A; font-weight: 700; margin-bottom: 1rem;">
+                                        style="background: var(--accent-orange); color: #080C1A; font-weight: 500; margin-bottom: 1rem;">
                                         1</div>
                                     <h3>Plan</h3>
                                     <p>Define course maps and split points.</p>
@@ -2710,7 +2874,7 @@
                                 </div>
                                 <div class="card-body-rp">
                                     <div class="card-icon"
-                                        style="background: var(--accent-orange); color: #080C1A; font-weight: 700; margin-bottom: 1rem;">
+                                        style="background: var(--accent-orange); color: #080C1A; font-weight: 500; margin-bottom: 1rem;">
                                         2</div>
                                     <h3>Setup</h3>
                                     <p>Hardware deployment on race morning.</p>
@@ -2725,7 +2889,7 @@
                                 </div>
                                 <div class="card-body-rp">
                                     <div class="card-icon"
-                                        style="background: var(--accent-orange); color: #080C1A; font-weight: 700; margin-bottom: 1rem;">
+                                        style="background: var(--accent-orange); color: #080C1A; font-weight: 500; margin-bottom: 1rem;">
                                         3</div>
                                     <h3>Race</h3>
                                     <p>Real-time data capture and verification.</p>
@@ -2740,7 +2904,7 @@
                                 </div>
                                 <div class="card-body-rp">
                                     <div class="card-icon"
-                                        style="background: var(--accent-orange); color: #080C1A; font-weight: 700; margin-bottom: 1rem;">
+                                        style="background: var(--accent-orange); color: #080C1A; font-weight: 500; margin-bottom: 1rem;">
                                         4</div>
                                     <h3>Analyze</h3>
                                     <p>Final results and post-race reporting.</p>
@@ -2827,14 +2991,32 @@
                         <div class="divider"></div>
                     </div>
                     <style>
-                        .img-grid { display: grid; gap: 2rem; grid-template-columns: repeat(3, 1fr); }
-                        @media (max-width: 1024px) { .img-grid { grid-template-columns: repeat(3, 1fr); gap: 1rem; } }
-                        @media (max-width: 768px) { .img-grid { grid-template-columns: 1fr; gap: 2rem; } }
+                        #page-about .img-grid {
+                            display: grid;
+                            gap: 2rem;
+                            grid-template-columns: repeat(3, 1fr);
+                        }
+
+                        @media (max-width: 1024px) {
+                            #page-about .img-grid {
+                                grid-template-columns: repeat(3, 1fr);
+                                gap: 1rem;
+                            }
+                        }
+
+                        @media (max-width: 768px) {
+                            #page-about .img-grid {
+                                grid-template-columns: 1fr;
+                                gap: 2rem;
+                            }
+                        }
                     </style>
                     <div class="img-grid">
                         <div class="team-card" data-aos="fade-up">
-                            <div class="img-wrap" style="aspect-ratio: 1/1; border-radius: 50%; width: 120px; margin: 0 auto 1.5rem; overflow: hidden;">
-                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop" alt="Rahul Dev" style="width:100%; height:100%; object-fit:cover;">
+                            <div class="img-wrap"
+                                style="aspect-ratio: 1/1; border-radius: 50%; width: 120px; margin: 0 auto 1.5rem; overflow: hidden;">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop"
+                                    alt="Rahul Dev" style="width:100%; height:100%; object-fit:cover;">
                             </div>
                             <h3>Rahul Dev</h3>
                             <p class="text-muted small">CEO & Founder</p>
@@ -3417,7 +3599,8 @@
                                     </li>
                                     <li class="timing-feature-row">
                                         <span class="tf-label">Live SMS Alerts</span>
-                                        <i class="fas fa-check-circle tf-value" style="color:#28a745; font-size:1.2rem;"></i>
+                                        <i class="fas fa-check-circle tf-value"
+                                            style="color:#28a745; font-size:1.2rem;"></i>
                                     </li>
                                     <li class="timing-feature-row">
                                         <span class="tf-label">Custom Certificates</span>
@@ -3425,7 +3608,8 @@
                                     </li>
                                     <li class="timing-feature-row">
                                         <span class="tf-label">On-Site Tech Support</span>
-                                        <strong class="tf-value" style="color:var(--text-primary);">2 Technicians</strong>
+                                        <strong class="tf-value" style="color:var(--text-primary);">2
+                                            Technicians</strong>
                                     </li>
                                 </ul>
                             </div>
@@ -3456,11 +3640,13 @@
                                     </li>
                                     <li class="timing-feature-row">
                                         <span class="tf-label">Live SMS Alerts</span>
-                                        <i class="fas fa-check-circle tf-value" style="color:#28a745; font-size:1.2rem;"></i>
+                                        <i class="fas fa-check-circle tf-value"
+                                            style="color:#28a745; font-size:1.2rem;"></i>
                                     </li>
                                     <li class="timing-feature-row">
                                         <span class="tf-label">Custom Certificates</span>
-                                        <strong class="tf-value" style="color:var(--accent-orange);">Fully Branded</strong>
+                                        <strong class="tf-value" style="color:var(--accent-orange);">Fully
+                                            Branded</strong>
                                     </li>
                                     <li class="timing-feature-row">
                                         <span class="tf-label">On-Site Tech Support</span>
@@ -3508,7 +3694,7 @@
                             <div class="glass-card featured"
                                 style="height: 100%; border-radius: 30px; padding: 3.5rem 2.5rem; border-color: var(--accent-orange); background: linear-gradient(145deg, rgba(255,107,0,0.05) 0%, var(--bg-card) 100%); position: relative; overflow: hidden;">
                                 <div
-                                    style="position: absolute; top: 1.5rem; right: -2.5rem; background: var(--accent-orange); color: #080C1A; padding: 5px 40px; transform: rotate(45deg); font-size: 0.75rem; font-weight: 800; font-family: var(--font-display);">
+                                    style="position: absolute; top: 1.5rem; right: -2.5rem; background: var(--accent-orange); color: #080C1A; padding: 5px 40px; transform: rotate(45deg); font-size: 0.75rem; font-weight: 500; font-family: var(--font-display);">
                                     MOST POPULAR</div>
                                 <span class="eyebrow" style="color: var(--accent-orange);">Professional</span>
                                 <h3 style="font-size: 2rem; margin-top: 0.5rem;">Pro</h3>
@@ -3615,7 +3801,7 @@
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed bg-transparent" type="button"
                                     data-bs-toggle="collapse" data-bs-target="#faq1"
-                                    style="font-family: var(--font-body); font-weight: 600; color: var(--text-primary);">
+                                    style="font-family: var(--font-body); font-weight: 500; color: var(--text-primary);">
                                     How accurate is the RFID timing?
                                 </button>
                             </h2>
@@ -3630,7 +3816,7 @@
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed bg-transparent" type="button"
                                     data-bs-toggle="collapse" data-bs-target="#faq2"
-                                    style="font-family: var(--font-body); font-weight: 600; color: var(--text-primary);">
+                                    style="font-family: var(--font-body); font-weight: 500; color: var(--text-primary);">
                                     Do you provide results immediately?
                                 </button>
                             </h2>
@@ -3644,7 +3830,7 @@
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed bg-transparent" type="button"
                                     data-bs-toggle="collapse" data-bs-target="#faq3"
-                                    style="font-family: var(--font-body); font-weight: 600; color: var(--text-primary);">
+                                    style="font-family: var(--font-body); font-weight: 500; color: var(--text-primary);">
                                     Can you ship timing chips nationwide?
                                 </button>
                             </h2>
@@ -3717,18 +3903,6 @@
                     <div class="event-grid">
                         <div class="event-card" data-aos="fade-up">
                             <div class="event-img">
-                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSo3HVuqXWoYDguccHu76gQnuhJ_0M_-hgUMg&s"
-                                    alt="Highland Ultra">
-                                <span class="event-date">AUG 28</span>
-                            </div>
-                            <div class="event-body">
-                                <h3 class="card-title">Highland Ultra</h3>
-                                <p class="event-meta">Ooty and Kerala| 50K Trail | 20 Spots Left</p>
-                                <a href="#" class="btn-rp btn-primary">Register</a>
-                            </div>
-                        </div>
-                        <div class="event-card" data-aos="fade-up" data-aos-delay="50">
-                            <div class="event-img">
                                 <img src="https://images.unsplash.com/photo-1560272564-c83b66b1ad12?w=600&q=85"
                                     alt="Event">
                                 <span class="event-date">JUL 20</span>
@@ -3739,7 +3913,7 @@
                                 <a href="#" class="btn-rp btn-primary">Register</a>
                             </div>
                         </div>
-                        <div class="event-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="event-card" data-aos="fade-up" data-aos-delay="50">
                             <div class="event-img">
                                 <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=600&q=85"
                                     alt="Event">
@@ -3748,6 +3922,18 @@
                             <div class="event-body">
                                 <h3 class="card-title">Freedom Run 10K</h3>
                                 <p class="event-meta">New Delhi | 10K & 5K | 400 Spots Left</p>
+                                <a href="#" class="btn-rp btn-primary">Register</a>
+                            </div>
+                        </div>
+                        <div class="event-card" data-aos="fade-up" data-aos-delay="100">
+                            <div class="event-img">
+                                <img src="https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?w=600&q=85"
+                                    alt="Highland Ultra">
+                                <span class="event-date">AUG 28</span>
+                            </div>
+                            <div class="event-body">
+                                <h3 class="card-title">Highland Ultra</h3>
+                                <p class="event-meta">Ooty | 50K Trail | 20 Spots Left</p>
                                 <a href="#" class="btn-rp btn-primary">Register</a>
                             </div>
                         </div>
@@ -3777,17 +3963,41 @@
                         </div>
                         <div class="event-card" data-aos="fade-up" data-aos-delay="100">
                             <div class="event-img">
-                                <img src="https://images.unsplash.com/photo-1493770348161-369560ae357d?w=600&q=85"
+                                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=85"
+                                    alt="Event">
+                                <span class="event-date">OCT 24</span>
+                            </div>
+                            <div class="event-body">
+                                <h3 class="card-title">Himalayan Trail 50K</h3>
+                                <p class="event-meta">Manali | 50K Ultra | 15 Spots Left</p>
+                                <a href="#" class="btn-rp btn-primary">Register</a>
+                            </div>
+                        </div>
+                        <div class="event-card" data-aos="fade-up">
+                            <div class="event-img">
+                                <img src="https://tse4.mm.bing.net/th/id/OIP.BmdKwhN-oIA_xtdzYppQCgHaE7?rs=1&pid=ImgDetMain&o=7&rm=3"
                                     alt="Event">
                                 <span class="event-date">NOV 22</span>
                             </div>
                             <div class="event-body">
-                                <h3 class="card-title">Highland Ultra</h3>
+                                <h3 class="card-title">Nilgiris Trail 50K</h3>
                                 <p class="event-meta">Ooty | 50K Trail | 20 Spots Left</p>
                                 <a href="#" class="btn-rp btn-primary">Register</a>
                             </div>
                         </div>
-                        <div class="event-card mx-lg-auto" data-aos="fade-up" data-aos-delay="150">
+                        <div class="event-card" data-aos="fade-up" data-aos-delay="50">
+                            <div class="event-img">
+                                <img src="https://trailrunner.com/wp-content/uploads/2021/12/120818_H_Stern-884.jpeg"
+                                    alt="Event">
+                                <span class="event-date">DEC 05</span>
+                            </div>
+                            <div class="event-body">
+                                <h3 class="card-title">Desert Solstice 21K</h3>
+                                <p class="event-meta">Jaisalmer | Half Marathon | 50 Spots Left</p>
+                                <a href="#" class="btn-rp btn-primary">Register</a>
+                            </div>
+                        </div>
+                        <div class="event-card" data-aos="fade-up" data-aos-delay="100">
                             <div class="event-img">
                                 <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=600&q=85"
                                     alt="Event">
@@ -3843,7 +4053,7 @@
                                     style="position: absolute; bottom: 2rem; left: 2rem; z-index: 5; background: rgba(8,12,26,0.8); padding: 1rem 2rem; border-radius: 12px; border: 1px solid var(--border); backdrop-filter: blur(10px);">
                                     <div class="timing-font text-orange" style="font-size: 1.5rem;">500+</div>
                                     <div class="small text-white"
-                                        style="text-transform: uppercase; letter-spacing: 1px; font-weight: 700;">Live
+                                        style="text-transform: uppercase; letter-spacing: 1px; font-weight: 500;">Live
                                         Events Timed</div>
                                 </div>
                             </div>
@@ -4107,17 +4317,21 @@
                         <h2 class="section-title">Support Sponsors</h2>
                         <div class="divider"></div>
                     </div>
-                    <div class="sponsor-grid tier-silver">
-                        <div class="sponsor-card">
+                    <div class="tier-silver">
+                        <div class="silver-card" data-aos="fade-up">
+                            <i class="fas fa-handshake"></i>
                             <h3>HydraPlus</h3>
                         </div>
-                        <div class="sponsor-card">
+                        <div class="silver-card" data-aos="fade-up" data-aos-delay="50">
+                            <i class="fas fa-cogs"></i>
                             <h3>RunTech</h3>
                         </div>
-                        <div class="sponsor-card">
+                        <div class="silver-card" data-aos="fade-up" data-aos-delay="100">
+                            <i class="fas fa-heartbeat"></i>
                             <h3>HealthFirst</h3>
                         </div>
-                        <div class="sponsor-card">
+                        <div class="silver-card" data-aos="fade-up" data-aos-delay="150">
+                            <i class="fas fa-leaf"></i>
                             <h3>EcoTrack</h3>
                         </div>
                     </div>
@@ -4216,20 +4430,25 @@
                         <h2 class="section-title">Community Sponsors</h2>
                         <div class="divider"></div>
                     </div>
-                    <div class="sponsor-grid tier-bronze">
-                        <div class="sponsor-card">
+                    <div class="tier-bronze">
+                        <div class="bronze-chip" data-aos="zoom-in">
+                            <i class="fas fa-coffee"></i>
                             <h3>Local Cafe</h3>
                         </div>
-                        <div class="sponsor-card">
+                        <div class="bronze-chip" data-aos="zoom-in" data-aos-delay="50">
+                            <i class="fas fa-dumbbell"></i>
                             <h3>GymX</h3>
                         </div>
-                        <div class="sponsor-card">
+                        <div class="bronze-chip" data-aos="zoom-in" data-aos-delay="100">
+                            <i class="fas fa-spa"></i>
                             <h3>YogaLife</h3>
                         </div>
-                        <div class="sponsor-card">
+                        <div class="bronze-chip" data-aos="zoom-in" data-aos-delay="150">
+                            <i class="fas fa-capsules"></i>
                             <h3>PhysioGo</h3>
                         </div>
-                        <div class="sponsor-card">
+                        <div class="bronze-chip" data-aos="zoom-in" data-aos-delay="200">
+                            <i class="fas fa-first-aid"></i>
                             <h3>MedCare</h3>
                         </div>
                     </div>
@@ -4545,7 +4764,7 @@
                         <div class="col-md-3">
                             <div class="glass-card text-center">
                                 <div class="stat-item">
-                                    <h3 style="color: var(--accent-orange); font-size: 2.5rem; font-weight: 800;">2,842
+                                    <h3 style="color: var(--accent-orange); font-size: 2.5rem; font-weight: 500;">2,842
                                     </h3>
                                     <p class="small text-muted">Live Runners</p>
                                 </div>
@@ -4554,7 +4773,7 @@
                         <div class="col-md-3">
                             <div class="glass-card text-center">
                                 <div class="stat-item">
-                                    <h3 style="color: var(--accent-orange); font-size: 2.5rem; font-weight: 800;">12
+                                    <h3 style="color: var(--accent-orange); font-size: 2.5rem; font-weight: 500;">12
                                     </h3>
                                     <p class="small text-muted">Active Mats</p>
                                 </div>
@@ -4563,7 +4782,7 @@
                         <div class="col-md-3">
                             <div class="glass-card text-center">
                                 <div class="stat-item">
-                                    <h3 style="color: var(--accent-orange); font-size: 2.5rem; font-weight: 800;">99.9%
+                                    <h3 style="color: var(--accent-orange); font-size: 2.5rem; font-weight: 500;">99.9%
                                     </h3>
                                     <p class="small text-muted">Sync Rate</p>
                                 </div>
@@ -4572,7 +4791,7 @@
                         <div class="col-md-3">
                             <div class="glass-card text-center">
                                 <div class="stat-item">
-                                    <h3 style="color: var(--accent-orange); font-size: 2.5rem; font-weight: 800;">0ms
+                                    <h3 style="color: var(--accent-orange); font-size: 2.5rem; font-weight: 500;">0ms
                                     </h3>
                                     <p class="small text-muted">Latency</p>
                                 </div>

@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | Pulse</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
     <script>
         (function () {
@@ -25,9 +27,9 @@
 
     <style>
         :root {
-            --bg-primary: #080C1A;
-            --bg-secondary: #0F1628;
-            --bg-card: #131B2E;
+            --bg-primary: #000000;
+            --bg-secondary: #121214;
+            --bg-card: #1c1c1f;
             --accent-orange: #FF6B00;
             --text-primary: #F0F4FF;
             --text-secondary: #A8B8D0;
@@ -88,7 +90,7 @@
             font-size: 1.8rem;
             color: var(--accent-orange);
             text-decoration: none;
-            font-weight: 700;
+            font-weight: 500;
             letter-spacing: -1px;
             display: inline-flex;
             align-items: center;
@@ -104,6 +106,7 @@
             font-family: var(--font-display);
             font-size: 1.75rem;
             margin-bottom: 0.5rem;
+            font-weight: 500;
         }
 
         .auth-header p {
@@ -124,7 +127,7 @@
             letter-spacing: 1px;
             margin-bottom: 0.75rem;
             display: block;
-            font-weight: 600;
+            font-weight: 500;
         }
 
         .form-control-rp {
@@ -197,7 +200,7 @@
             padding: 16px;
             border-radius: 12px;
             font-family: var(--font-display);
-            font-weight: 700;
+            font-weight: 500;
             text-transform: uppercase;
             letter-spacing: 1px;
             transition: all 0.3s ease;
@@ -243,30 +246,42 @@
             align-items: center;
             justify-content: center;
             gap: 12px;
-            background: white;
-            color: #000;
-            border: none;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
             padding: 12px;
             border-radius: 12px;
-            font-weight: 600;
+            font-weight: 500;
             font-size: 0.9rem;
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             text-decoration: none;
         }
 
-        .btn-social img {
+        .btn-social img,
+        .btn-social i {
             width: 20px;
             height: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .btn-social.apple {
-            background: #000;
-            color: white;
+        .btn-social i {
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            transition: color 0.3s ease;
         }
 
         .btn-social:hover {
-            transform: translateY(-2px);
-            opacity: 0.9;
+            transform: translateY(-3px);
+            background: var(--bg-card);
+            border-color: var(--accent-orange);
+            color: var(--accent-orange);
+            box-shadow: 0 8px 24px rgba(255, 107, 0, 0.15);
+        }
+
+        .btn-social:hover i {
+            color: var(--accent-orange);
         }
 
         .auth-footer {
@@ -279,7 +294,7 @@
         .auth-footer a {
             color: var(--accent-orange);
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 500;
         }
 
         /* ── BACKGROUND ANIMATION ── */
